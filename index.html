@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Forever ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #c31432, #240b36);
+            color: white;
+            overflow-x: hidden;
+            overflow-y: auto;
+
+        }
+
+        .login, .gift-screen, .final-content {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+       }
+
+
+        .gift-screen, .final-content {
+            display: none;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            background-color: white;
+            color: #ff4e50;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .gift-box {
+            font-size: 120px;
+            cursor: pointer;
+            transition: transform 0.4s;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.2);
+        }
+
+        img {
+            width: 240px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 0 25px rgba(255,255,255,0.8);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .message {
+            margin-top: 30px;
+            font-size: 26px;   /* Increased size */
+            line-height: 1.6;  /* Better spacing */
+            max-width: 85%;
+            animation: fadeIn 3s ease-in-out;
+        }
+
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            from {transform: translateY(100vh);}
+            to {transform: translateY(-10vh);}
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login">
+    <h2>🔒 Enter Our Special Date</h2>
+    <input type="password" id="password" placeholder="DD/MM/YYYY">
+    <button onclick="checkPassword()">Unlock ❤️</button>
+    <p id="error" style="color:yellow;"></p>
+</div>
+
+<!-- GIFT SCREEN -->
+<div class="gift-screen">
+    <h2>This gift is only for you 💝</h2>
+    <div class="gift-box" onclick="openGift()">🎁</div>
+    <p>Click the gift to open it ❤️</p>
+</div>
+
+<!-- FINAL CONTENT -->
+<div class="final-content">
+    <h1>Happy Valentine's Day My Love 💖</h1>
+
+    <img src="lovephoto.jpg" alt="Our Photo">
+
+    <div class="message">
+        💌 You are my favorite person, my safe place,  
+        and the best thing that ever happened to me.  
+        I love you more every single day ❤️
+        <br><br>
+        I choose you Today, Tomorrow and Always.
+        Once Again Happy Valentine's Day to My Forever Valentine ❤️
+        Ummmmmmmmmmaaaaaaaah 😘💋
+    </div>
+</div>
+
+<script>
+    const correctPassword = "21/04/2021";
+
+    function checkPassword() {
+        const userPassword = document.getElementById("password").value;
+
+        if (userPassword === correctPassword) {
+            document.querySelector(".login").style.display = "none";
+            document.querySelector(".gift-screen").style.display = "flex";
+            startHearts();
+        } else {
+            document.getElementById("error").innerText = "That’s not our date 😘 Try again.";
+        }
+    }
+
+    function openGift() {
+        document.querySelector(".gift-screen").style.display = "none";
+        document.querySelector(".final-content").style.display = "flex";
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+    function startHearts() {
+        setInterval(createHeart, 300);
+    }
+</script>
+
+</body>
+</html>
